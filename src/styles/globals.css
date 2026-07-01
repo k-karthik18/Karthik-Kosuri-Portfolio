@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* ── Tailwind v4 Theme ───────────────────────────────────── */
+@theme {
+  --color-space-black: #0a0a0f;
+  --color-space-deep: #06060a;
+  --color-glass-white: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-hover: rgba(255, 255, 255, 0.12);
+  --color-accent-purple: #7c3aed;
+  --color-accent-blue: #2563eb;
+  --color-accent-cyan: #06b6d4;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --font-family-heading: "Space Grotesk", sans-serif;
+  --font-family-body: "Inter", sans-serif;
+}
+
+/* ── Base Resets ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-space-black);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-space-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-purple),
+    var(--color-accent-blue),
+    var(--color-accent-cyan)
+  );
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #8b5cf6,
+    #3b82f6,
+    #22d3ee
+  );
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-purple) var(--color-space-deep);
+}
+
+/* ── Custom Cursor ───────────────────────────────────────── */
+.custom-cursor {
+  width: 7px;
+  height: 7px;
+  background: var(--color-accent-cyan);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+  box-shadow:
+    0 0 6px rgba(6, 182, 212, 0.7),
+    0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+.cursor-trail {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+}
+
+/* ── Animated Background Orbs ────────────────────────────── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+.orb-purple {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--color-accent-purple), transparent 70%);
+  animation: orbFloat1 18s ease-in-out infinite;
+}
+
+.orb-blue {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--color-accent-blue), transparent 70%);
+  animation: orbFloat2 22s ease-in-out infinite;
+}
+
+.orb-cyan {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--color-accent-cyan), transparent 70%);
+  animation: orbFloat3 20s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(-20%, -10%) scale(1); }
+  25%      { transform: translate(15%, 25%) scale(1.15); }
+  50%      { transform: translate(-10%, 50%) scale(0.9); }
+  75%      { transform: translate(20%, 10%) scale(1.1); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(60%, 20%) scale(1); }
+  25%      { transform: translate(30%, 60%) scale(1.1); }
+  50%      { transform: translate(70%, 40%) scale(0.85); }
+  75%      { transform: translate(40%, 10%) scale(1.05); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(30%, 70%) scale(1); }
+  25%      { transform: translate(60%, 30%) scale(1.2); }
+  50%      { transform: translate(10%, 50%) scale(0.95); }
+  75%      { transform: translate(50%, 80%) scale(1.1); }
+}
+
+/* ── Glassmorphism Card ──────────────────────────────────── */
+.glass-card {
+  background: var(--color-glass-white);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: var(--color-glass-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 0 30px rgba(124, 58, 237, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(124, 58, 237, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ── Glass Navbar ────────────────────────────────────────── */
+.glass-nav {
+  background: rgba(10, 10, 15, 0.6);
+  border-bottom: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-nav.scrolled {
+  background: rgba(10, 10, 15, 0.85);
+  border-bottom-color: rgba(124, 58, 237, 0.15);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Gradient Text ───────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-blue), var(--color-accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section Container ───────────────────────────────────── */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 6rem 3rem;
+  }
+}
+
+/* ── Glow Button ─────────────────────────────────────────── */
+.glow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  cursor: none;
+}
+
+.glow-btn-primary {
+  background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-blue));
+  color: #fff;
+  border: none;
+}
+
+.glow-btn-primary:hover {
+  box-shadow:
+    0 0 20px rgba(124, 58, 237, 0.4),
+    0 0 60px rgba(37, 99, 235, 0.2);
+  transform: translateY(-2px);
+}
+
+.glow-btn-outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-glass-border);
+}
+
+.glow-btn-outline:hover {
+  border-color: var(--color-accent-purple);
+  background: rgba(124, 58, 237, 0.08);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ── Typewriter Cursor ───────────────────────────────────── */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--color-accent-cyan);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Tag / Chip ──────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--color-accent-purple);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.15);
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-glass-border),
+    rgba(124, 58, 237, 0.2),
+    var(--color-glass-border),
+    transparent
+  );
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+/* ── Mobile cursor disable ───────────────────────────────── */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  .custom-cursor,
+  .cursor-trail {
+    display: none !important;
+  }
+}
